@@ -1,42 +1,25 @@
-comentario,etiqueta
-la aplicación es muy fácil de usar,Positivo
-me gustó mucho el diseño de la aplicación,Positivo
-la app funciona de manera excelente,Positivo
-estoy muy satisfecho con el servicio,Positivo
-la aplicación responde rápidamente,Positivo
-me encanta lo sencilla que es esta aplicación,Positivo
-el servicio al cliente fue muy amable,Positivo
-la experiencia de usuario es excelente,Positivo
-la aplicación tiene funciones muy útiles,Positivo
-todo funciona correctamente y sin errores,Positivo
-me parece una aplicación muy completa,Positivo
-la interfaz es bonita y agradable,Positivo
-el servicio superó mis expectativas,Positivo
-es una herramienta muy práctica,Positivo
-la aplicación me ha sido de mucha utilidad,Positivo
-la atención que recibí fue excelente,Positivo
-estoy contento con el funcionamiento,Positivo
-la app es rápida y eficiente,Positivo
-definitivamente es una buena aplicación,Positivo
-me gusta mucho utilizar este servicio,Positivo
-la aplicación es muy lenta,Negativo
-no me gustó el diseño de la app,Negativo
-el servicio fue muy decepcionante,Negativo
-la aplicación se cierra constantemente,Negativo
-no puedo iniciar sesión,Negativo
-la app tiene demasiados errores,Negativo
-el servicio al cliente fue pésimo,Negativo
-no funciona como esperaba,Negativo
-la interfaz es confusa,Negativo
-es muy difícil utilizar esta aplicación,Negativo
-la aplicación no responde,Negativo
-estoy muy decepcionado con el servicio,Negativo
-no puedo realizar ninguna operación,Negativo
-la aplicación tarda demasiado en cargar,Negativo
-la experiencia fue bastante desagradable,Negativo
-no recomiendo utilizar esta aplicación,Negativo
-el sistema presenta muchos problemas,Negativo
-la app es poco intuitiva,Negativo
-no estoy satisfecho con los resultados,Negativo
-el servicio no cumple con lo prometido,Negativo
-es una aplicación muy frustrante,Negativo
+edad,ingreso,comentario,etiqueta
+25,12000,me interesa mucho quiero comprar,Compra
+42,30000,excelente producto lo quiero ya,Compra
+35,22000,quiero saber el precio para comprar,Compra
+29,18000,me encanta lo voy a pedir,Compra
+51,40000,lo necesito para mi negocio,Compra
+38,26000,buen precio me interesa,Compra
+47,35000,quiero dos piezas por favor,Compra
+31,20000,me gusta mucho lo compro,Compra
+27,15000,lo quiero para regalo,Compra
+44,32000,excelente calidad quiero uno,Compra
+33,21000,me interesa pedir hoy,Compra
+56,45000,lo compro si hay entrega,Compra
+19,4000,solo estoy viendo,No compra
+22,6000,está muy caro,No compra
+60,9000,no me interesa,No compra
+24,7000,tal vez después,No compra
+45,8000,no tengo dinero ahorita,No compra
+20,5000,solo preguntaba,No compra
+58,10000,prefiero otra marca,No compra
+23,6500,muy caro para mí,No compra
+36,9500,no lo necesito,No compra
+21,3000,solo curioseando,No compra
+50,11000,quizá el próximo mes,No compra
+26,7500,no gracias,No compra

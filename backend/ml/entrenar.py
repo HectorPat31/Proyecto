@@ -1,61 +1,42 @@
-
 from pathlib import Path
 
-import joblib  # type: ignore
-import pandas as pd  # type: ignore
-from sklearn.feature_extraction.text import TfidfVectorizer  # type: ignore
-from sklearn.linear_model import LogisticRegression  # type: ignore
-from sklearn.metrics import classification_report  # type: ignore
-from sklearn.model_selection import train_test_split  # type: ignore
-from sklearn.pipeline import Pipeline  # type: ignore
+import joblib
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
-# Campo que utilizará SentimentAI para analizar los comentarios
-CAMPOS = {"comentario": "texto"}
+# Los MISMOS campos que la app (mobile/src/models/campos.ts)
+CAMPOS = {"edad": "numero", "ingreso": "numero", "comentario": "texto"}
 OBJETIVO = "etiqueta"
-
-# Ruta de la carpeta donde se encuentra este archivo
 CARPETA = Path(__file__).resolve().parent
 
-# Cargar los datos desde el archivo CSV
 datos = pd.read_csv(CARPETA / "datos.csv")
-
-# Separar las entradas y las etiquetas
 X = datos[list(CAMPOS)]
 y = datos[OBJETIVO]
 
-# Preparación del texto y algoritmo de clasificación
-preparacion = TfidfVectorizer()
+numericos = [c for c, t in CAMPOS.items() if t == "numero"]
+textos = [c for c, t in CAMPOS.items() if t == "texto"]
+preparacion = ColumnTransformer(
+    [("numeros", StandardScaler(), numericos)]
+    + [(f"texto_{c}", TfidfVectorizer(), c) for c in textos]
+)
 
 pipeline = Pipeline([
     ("preparacion", preparacion),
-    ("modelo", LogisticRegression(max_iter=1000)),
+    ("modelo", LogisticRegression(max_iter=1000)),  # cambia el algoritmo aquí
 ])
 
-# Dividir los datos en entrenamiento y prueba
 X_ent, X_prueba, y_ent, y_prueba = train_test_split(
-    X,
-    y,
-    test_size=0.25,
-    random_state=42,
-    stratify=y
-)
+    X, y, test_size=0.25, random_state=42, stratify=y)
+pipeline.fit(X_ent, y_ent)
+print(classification_report(y_prueba, pipeline.predict(X_prueba)))
 
-# Entrenar el modelo con los datos de entrenamiento
-pipeline.fit(X_ent["comentario"], y_ent)
-
-# Evaluar el modelo con los datos de prueba
-predicciones = pipeline.predict(X_prueba["comentario"])
-
-print("Resultados de la evaluación del modelo:")
-print(classification_report(y_prueba, predicciones))
-
-# Entrenar nuevamente con todos los datos disponibles
-pipeline.fit(X["comentario"], y)
-
-# Guardar el modelo entrenado y los campos utilizados
-joblib.dump(
-    {"pipeline": pipeline, "campos": CAMPOS},
-    CARPETA / "modelo.joblib"
-)
-
+# Entrena con todos los datos y guarda el modelo junto con sus campos
+pipeline.fit(X, y)
+joblib.dump({"pipeline": pipeline, "campos": CAMPOS}, CARPETA / "modelo.joblib")
 print("Modelo guardado en ml/modelo.joblib")
