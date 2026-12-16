@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { Link } from "expo-router";
 import { CAMPOS } from "@/models/campos";
 import { usePrediccionViewModel } from "@/viewmodels/usePrediccionViewModel";
 import { useSesionViewModel } from "@/viewmodels/useSesionViewModel";
@@ -22,7 +21,6 @@ export default function FormularioScreen() {
       <Boton texto="Predecir" alPresionar={vm.enviar} cargando={vm.cargando} />
       {vm.error && <Text style={styles.error}>{vm.error}</Text>}
       {vm.resultado && <TarjetaResultado prediccion={vm.resultado} />}
-      <Link href="/historial" style={styles.link}>Ver historial</Link>
       <View style={styles.separador} />
       <Boton texto="Cerrar sesión" variante="secundario"
         alPresionar={sesion.cerrarSesion} />

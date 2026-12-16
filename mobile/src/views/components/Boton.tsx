@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
-import { colores, espacio, letra, radio } from "@/views/tema";
+import { colores, espacio, fuente, letra, radio, sombra } from "@/views/tema";
 
 type Props = {
   texto: string;
@@ -26,10 +26,11 @@ export default function Boton({ texto, alPresionar, cargando = false,
 }
 
 const styles = StyleSheet.create({
-  base: { padding: espacio.m + 2, borderRadius: radio.s + 2, alignItems: "center" },
-  primario: { backgroundColor: colores.primario },
+  base: { padding: espacio.m + 2, borderRadius: radio.total, alignItems: "center" },
+  primario: { backgroundColor: colores.primario, boxShadow: sombra.suave },
   secundario: { borderWidth: 1, borderColor: colores.primario },
-  presionado: { opacity: 0.7 },
-  texto: { color: colores.sobrePrimario, fontWeight: "bold", fontSize: letra.normal },
+  presionado: { opacity: 0.7, transform: [{ scale: 0.98 }] },
+  texto: { color: colores.sobrePrimario, fontFamily: fuente.negrita,
+           fontSize: letra.normal },
   textoSecundario: { color: colores.primario },
 });

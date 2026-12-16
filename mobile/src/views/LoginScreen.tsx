@@ -1,9 +1,8 @@
-import { Image, KeyboardAvoidingView, Platform, Pressable,
-         ScrollView, StyleSheet, Text } from "react-native";
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { useLoginViewModel } from "@/viewmodels/useLoginViewModel";
 import Boton from "@/views/components/Boton";
 import CampoEntrada from "@/views/components/CampoEntrada";
-import { colores, espacio, letra, radio } from "@/views/tema";
+import { colores, espacio, fuente, letra, radio } from "@/views/tema";
 
 export default function LoginScreen() {
   const vm = useLoginViewModel();
