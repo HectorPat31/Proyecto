@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "userInterfaceStyle": "light",
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#14284B"
+      },
+      "package": "com.hectorpat31.mobile"
+    },
+    "plugins": [
+  "expo-router",
+  "expo-splash-screen",
+  "expo-sqlite",
+  "expo-font"
+  ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e48f237e-bbb6-49a3-941c-b250d139d6dc"
+      }
+    }
+  }
+}
