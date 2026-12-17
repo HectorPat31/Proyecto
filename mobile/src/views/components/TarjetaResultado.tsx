@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { Prediccion } from "@/models/Prediccion";
-import { colores, espacio, letra, radio } from "@/views/tema";
+import { colores, espacio, fuente, letra, radio, sombra } from "@/views/tema";
 
 type Props = { prediccion: Prediccion; fecha?: string };
 
@@ -21,11 +21,14 @@ export default function TarjetaResultado({ prediccion, fecha }: Props) {
 const styles = StyleSheet.create({
   tarjeta: { backgroundColor: colores.superficie, borderRadius: radio.m,
              padding: espacio.l, borderLeftWidth: 4,
-             borderLeftColor: colores.acento },
-  etiqueta: { fontSize: letra.titulo, fontWeight: "bold", color: colores.primario },
-  confianza: { color: colores.texto, marginTop: espacio.xs },
-  barra: { height: 8, backgroundColor: colores.borde, borderRadius: radio.s,
+             borderLeftColor: colores.acento, boxShadow: sombra.suave },
+  etiqueta: { fontSize: letra.titulo, fontFamily: fuente.negrita,
+              color: colores.primario },
+  confianza: { color: colores.texto, fontFamily: fuente.normal,
+               marginTop: espacio.xs },
+  barra: { height: 8, backgroundColor: colores.borde, borderRadius: radio.total,
            marginTop: espacio.s, overflow: "hidden" },
   relleno: { height: "100%", backgroundColor: colores.acento },
-  fecha: { color: colores.textoSuave, marginTop: espacio.s, fontSize: letra.chica },
+  fecha: { color: colores.textoSuave, fontFamily: fuente.normal,
+           marginTop: espacio.s, fontSize: letra.chica },
 });

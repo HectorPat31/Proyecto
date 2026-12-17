@@ -8,17 +8,11 @@
       "package": "com.hectorpat31.mobile"
     },
     "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#14284B",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
-        }
-      ],
-      "expo-sqlite"
-    ],
+  "expo-router",
+  "expo-splash-screen",
+  "expo-sqlite",
+  "expo-font"
+  ],
     "extra": {
       "router": {
         "asyncRoutes": {
